@@ -13,37 +13,39 @@
   <body>
     <main class="page-shell">
       <section class="hero">
-        <h1>LaTeX Research<br>Article Guide</h1>
+        <h1>Preferred LaTeX<br>Style Guide</h1>
 
         <ul>
           <li><strong>Author:</strong> Yusaku Horiuchi</li>
           <li><strong>Affiliation:</strong> Syde P. Deeb Eminent Scholar in Political Science, Florida State University</li>
           <li><strong>Created:</strong> June 4, 2026</li>
-          <li><strong>Last revised:</strong> August 28, 2026</li>
+          <li><strong>Last revised:</strong> December 25, 2026</li>
         </ul>
 
         <p><img src="https://hits.sh/yhoriuchi.github.io/latex-research-article-template.svg?label=page%20views" alt="Page views"></p>
 
-        <p>Apply a polished set of LaTeX writing and formatting standards to an existing Overleaf research article. The guide helps an AI agent preserve the manuscript while improving its structure, typography, figures, tables, references, word count, blind-review workflow, and supplementary materials.</p>
+        <p>Start a research article or revise an existing manuscript using Yusaku Horiuchi’s preferred LaTeX style. The guide helps an AI agent preserve the manuscript while improving its structure, typography, figures, tables, references, word count, blind-review workflow, and supplementary materials.</p>
 
         <div class="hero-actions">
-          <button type="button" class="button button-primary" id="copy-apply-instructions">Copy Instructions to Apply the Guide</button>
-          <a class="button" href="APPLY_GUIDE.md">Read the Instructions</a>
+          <button type="button" class="button button-primary" id="copy-apply-instructions">Copy Instructions for an AI Agent</button>
+          <a class="button" href="APPLY_GUIDE.md">Read the Complete Style Guide</a>
           <span class="copy-status" id="copy-apply-instructions-status" aria-live="polite"></span>
         </div>
 
         <div class="hero-actions">
-          <a class="button" href="https://github.com/yhoriuchi/latex-research-article-template/archive/refs/heads/main.zip">Download the Template Instead</a>
+          <a class="button" href="https://github.com/yhoriuchi/latex-research-article-template/archive/refs/heads/main.zip">Download the Template</a>
           <a class="button" href="https://github.com/yhoriuchi/latex-research-article-template">View on GitHub</a>
         </div>
       </section>
 
-      <h2>Apply the Guide to an Existing Article</h2>
+      <p><a href="#start">Start a new article</a> · <a href="#existing">Revise an existing article</a> · <a href="#examples">Sample figures and tables</a> · <a href="#checks">Final checklist</a></p>
+
+      <h2 id="existing">Apply the Guide to an Existing Article</h2>
 
       <ol class="workflow">
         <li><strong>Open the existing Overleaf project in a file-capable AI assistant.</strong> Give the agent access to the complete project, including the main file, preamble, sections, appendix, bibliography, figures, tables, and journal instructions.</li>
-        <li><strong>Copy the application instructions.</strong> Click the primary button above and paste the copied text into the agent working on the manuscript.</li>
-        <li><strong>Let the agent inspect before editing.</strong> The instructions require it to preserve substantive content and working project infrastructure, identify conflicts, and apply only compatible improvements.</li>
+        <li><strong>Specify an audit, local edit or full conversion.</strong> Click the primary button above and paste the copied text into the agent working on the manuscript.</li>
+        <li><strong>Inspect before editing. For audits, report findings only.</strong> The instructions require it to preserve substantive content and working project infrastructure, identify conflicts, and apply only compatible improvements.</li>
         <li><strong>Review the compiled result.</strong> Require a clean build, visual PDF inspection, a precise file-change summary, and an explanation of any guide rule that was not applied.</li>
       </ol>
 
@@ -75,7 +77,7 @@
         </div>
       </section>
 
-      <h2>Use the Complete Template When Appropriate</h2>
+      <h2 id="start">Start a New Research Article</h2>
 
       <p>The repository also provides a working reference implementation. Use it as a new-project scaffold, a source of compatible LaTeX infrastructure, or a concrete example when adapting an existing manuscript. The sections below document that implementation.</p>
 
@@ -88,6 +90,7 @@
 ├── sections/
 ├── appendix/
 ├── figures/
+├── tables/
 ├── bibfiles/
 └── latexmkrc</code></pre>
 
@@ -121,16 +124,22 @@
 
       <p>If an existing manuscript must use LuaLaTeX or XeLaTeX, preserve that compiler and add the equivalent TeXcount hook to its <code>latexmkrc</code> rule. Then confirm that an ordinary build regenerates <code>wordcount.tex</code>. Do not change compilers merely to obtain the word count when the manuscript depends on engine-specific fonts or packages.</p>
 
-      <h2>Figures and Tables</h2>
+      <h2 id="examples">Figures and Tables</h2>
 
       <p>Keep every figure or table in its own <code>.tex</code> wrapper. A figure PDF and its wrapper use the same filename stem and stay together in <code>figures/</code>.</p>
 
-      <pre><code>figures/sample_flowchart.pdf
-figures/sample_flowchart.tex</code></pre>
+      <p>Match printed numbers exactly. Attach the first input to its reference before punctuation. End every wrapper with <code>%</code> and no newline.</p>
+      <pre><code>Figure~\ref{fig:figure1}\input{figures/figure1.tex} outlines the workflow.
+Table~\ref{tab:table1}\input{tables/table1.tex} summarizes the sample.</code></pre>
+      <p>Examples include <a href="figures/figure1.pdf">Figure 1</a>, <a href="tables/table1.tex">Table 1</a>, <a href="tables/table2.tex">Table 2</a>, <a href="tables/tableA.1.tex">Table A.1</a> and <a href="figures/figureB.1.pdf">Figure B.1</a>.</p>
+      <p>Use <code>[!t]</code> for ordinary floats. A heading-first appendix item uses <code>[H]</code> and the following order.</p>
+      <pre><code>\section{Additional Results}
+\label{app:results}
 
-      <p>Reference each float before inserting it, and keep the reference and <code>\input{}</code> together so the prose continues as one paragraph.</p>
+\input{figures/figureB.1.tex}
 
-      <pre><code>The design proceeds in four stages (see Figure~\ref{fig:sampleflowchart}).\input{figures/sample_flowchart.tex} The next sentence continues the paragraph.</code></pre>
+\noindent
+Figure~\ref{fig:figureB.1} shows how the precision of the estimated effect changes with adjustment.</code></pre>
 
       <p>Figure captions appear below graphics; table captions appear above tables. Extended definitions, coding details, and uncertainty information belong in notes rather than in the plotted graphic.</p>
 
@@ -160,6 +169,9 @@ figures/sample_flowchart.tex</code></pre>
       </ul>
 
       <blockquote><p>Always follow the target journal's current submission requirements when they differ from the template defaults.</p></blockquote>
+
+      <h2 id="checks">Final Verification Checklist</h2>
+      <p>Compile, run <code>python3 scripts/check_latex_style.py</code> locally if available, inspect the PDF and verify anonymous output, counts, references and submission files. See Sections 17–18 of the <a href="APPLY_GUIDE.md">complete guide</a> for the full checklist and report.</p>
 
       <h2>Related Guides</h2>
 

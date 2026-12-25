@@ -2,7 +2,15 @@
 
 This repository contains my LaTeX template for research articles. It is set up
 for a modular manuscript with separate files for the title page, preamble,
-sections, appendix, figures, and bibliography.
+sections, appendix, figures, tables, and bibliography.
+
+## Quick start
+
+**New article.** Compile the example first. Replace the metadata, fictional survey, sample citations and graphics. Use `sections/03-design.tex` and `sections/04-results.tex` as models for inline inputs.
+
+**Existing article.** Give the agent the [complete preferred style guide](APPLY_GUIDE.md) and specify the scope (audit, local edit or full conversion). Keep the working class, compiler and bibliography. Follow the journal's current instructions.
+
+**Before delivery.** Follow [the verification checklist](APPLY_GUIDE.md#17-compilation-and-final-verification). For this template, after compiling, optionally run `python3 scripts/check_latex_style.py` at the root. It reads source, PDF timestamps, logs and auxiliary files without editing them. Python is optional for compilation. Custom macros and conditional inputs need manual review. Inspect the rendered pages in both review modes.
 
 ## Public Guide
 
@@ -38,6 +46,7 @@ latexmk -c main.tex
 - `sections/`: main manuscript sections.
 - `appendix/`: supplementary materials.
 - `figures/`: figure PDFs and matching figure snippets.
+- `tables/`: descriptive statistics, regression results and appendix survey items.
 - `bibfiles/main.bib`: sample bibliography entries.
 - `bibfiles/apsa-leeper.bst`: APSA-style BibTeX style file.
 
@@ -51,9 +60,20 @@ latexmk -c main.tex
 - Use `\citetappendix{...}` and `\citepappendix{...}` for citations that should
   appear in the separate appendix bibliography.
 - For each figure, keep the PDF and TeX snippet stems aligned, for example
-  `figures/example.pdf` and `figures/example.tex`.
+  `figures/figure1.pdf` and `figures/figure1.tex`.
 - Add references to `bibfiles/main.bib` and cite them with `natbib` commands
   such as `\citet{...}` and `\citep{...}`.
+
+## Adding figures and tables
+
+Use the exact printed number for each wrapper and label. The [workflow](figures/figure1.tex), [descriptive table](tables/table1.tex) and [regression table](tables/table2.tex) use `[!t]`. Include each once at its first reference, before punctuation.
+
+```tex
+Figure~\ref{fig:figure1}\input{figures/figure1.tex} outlines the workflow.
+Table~\ref{tab:table1}\input{tables/table1.tex} summarizes the sample.
+```
+
+For heading-first appendix items, see [Table A.1](appendix/appendix_design.tex) and [Figure B.1](appendix/appendix_results.tex). Keep `[H]` inside the wrapper and `\noindent` before the explanation. End every wrapper with `%` and no trailing newline.
 
 ## Float Pages and Submission Links
 
